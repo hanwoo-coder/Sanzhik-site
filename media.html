@@ -82,7 +82,7 @@ body{padding-bottom:80px}
 <div id="bgm" style="position:fixed;right:10px;bottom:10px;z-index:20;max-width:calc(100% - 20px)"><audio id="song" src="song.mp3" controls loop preload="auto" style="width:300px"></audio></div>
 <script>
 var a=document.getElementById('song');
-try{a.currentTime=+sessionStorage.getItem('t')||0;if(sessionStorage.getItem('on')==='1')a.play().catch(function(){});}catch(e){}
+try{a.currentTime=+sessionStorage.getItem('t')%30||0;if(sessionStorage.getItem('on')==='1')a.play().catch(function(){});}catch(e){}
 window.addEventListener('pagehide',function(){try{sessionStorage.setItem('t',a.currentTime);sessionStorage.setItem('on',a.paused?'0':'1');}catch(e){}});
 </script>
 </body>
