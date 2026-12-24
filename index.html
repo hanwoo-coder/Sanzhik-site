@@ -57,7 +57,7 @@ tr:hover td{background:#ffd100!important}
 @keyframes in{from{opacity:0;transform:translateX(-60px)}}
 @keyframes light{0%,5%,70%,100%{background:#400;box-shadow:none}10%,65%{background:#ff1500;box-shadow:0 0 16px #ff1500}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-body{padding-bottom:220px}
+body{padding-bottom:80px}
 </style>
 </head>
 <body>
@@ -88,11 +88,11 @@ body{padding-bottom:220px}
 <ul><li><a href="https://www.formula1.com/en/drivers/max-verstappen" target="_blank">Profile on Formula1.com</a></li><li><a href="https://www.redbullracing.com" target="_blank">Red Bull Racing team</a></li></ul>
 </main>
 <footer><small>School project, 2026</small></footer>
-<div id="bgm" style="position:fixed;right:10px;bottom:10px;z-index:20"><button type="button" style="padding:14px 20px;font:700 18px sans-serif;background:#ffd100;color:#0b1541;border:3px solid #0b1541;border-radius:30px;cursor:pointer">♪ Play music</button></div>
+<div id="bgm" style="position:fixed;right:10px;bottom:10px;z-index:20;max-width:calc(100% - 20px)"><audio id="song" src="song.mp3" controls loop preload="auto" style="width:300px"></audio></div>
 <script>
-document.querySelector('#bgm button').onclick=function(){
-  document.getElementById('bgm').innerHTML='<iframe width="200" height="200" style="width:200px;height:200px;aspect-ratio:auto" src="https://www.youtube.com/embed/mS41bHNw1WI?autoplay=1&loop=1&playlist=mS41bHNw1WI" title="Background music" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-};
+var a=document.getElementById('song');
+try{a.currentTime=+sessionStorage.getItem('t')||0;if(sessionStorage.getItem('on')==='1')a.play().catch(function(){});}catch(e){}
+window.addEventListener('pagehide',function(){try{sessionStorage.setItem('t',a.currentTime);sessionStorage.setItem('on',a.paused?'0':'1');}catch(e){}});
 </script>
 </body>
 </html>
